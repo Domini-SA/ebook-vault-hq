@@ -1,0 +1,132 @@
+@import 'tailwindcss';
+@import '@fontsource/unbounded/latin-900.css';
+@import '@fontsource/space-grotesk/latin-400.css';
+@import '@fontsource/space-grotesk/latin-500.css';
+@import '@fontsource/space-grotesk/latin-700.css';
+
+/* Tokens do design system "Sticker Sheet" (07), os mesmos da coleção de variáveis do Figma. */
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-sm: 30rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 75rem;
+  --breakpoint-xl: 90rem;
+
+  --color-*: initial;
+  --color-lime: #e6ff2e;
+  --color-lime-soft: #f4ffb0;
+  --color-paper: #ffffff;
+  --color-ink: #0b0b0b;
+  --color-ink-muted: #3a3d1f;
+  --color-pink: #ff3d94; /* só figurinha; nunca texto sobre limão */
+  --color-blue: #2b2bff;
+  --color-focus: #2b2bff;
+  --color-error: #b0002a;
+  --color-success: #0b6b35;
+  --color-disabled-bg: #d6e07a;
+  --color-disabled-text: #5b6020;
+  --color-transparent: transparent;
+
+  --font-display: 'Unbounded', 'Arial Black', system-ui, sans-serif;
+  --font-sans: 'Space Grotesk', system-ui, sans-serif;
+
+  /* Os displays escalam do frame 390 até o 1440. */
+  --text-display-xl: clamp(2.875rem, 1.6rem + 5.2vw, 7rem);
+  --text-display-xl--line-height: 0.92;
+  --text-display-l: clamp(2.125rem, 1.4rem + 3vw, 4.5rem);
+  --text-display-l--line-height: 0.96;
+  --text-display-m: clamp(1.75rem, 1.4rem + 1.4vw, 2.75rem);
+  --text-display-m--line-height: 1;
+  --text-heading-s: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+  --text-heading-s--line-height: 1.25;
+  --text-body-l: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+  --text-body-l--line-height: 1.5;
+  --text-body-m: 1.0625rem;
+  --text-body-m--line-height: 1.55;
+  --text-body-s: 0.875rem;
+  --text-body-s--line-height: 1.5;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.2;
+  --text-button: 1.0625rem;
+  --text-button--line-height: 1.2;
+  --text-sticker: 1.25rem;
+  --text-sticker--line-height: 1;
+  --text-price: clamp(3rem, 2.4rem + 2vw, 4rem);
+  --text-price--line-height: 1;
+  --text-data: 1rem;
+  --text-data--line-height: 1.4;
+
+  --radius-*: initial;
+  --radius-sm: 8px;
+  --radius-sticker: 16px;
+  --radius-pill: 999px;
+
+  /* Sombra de figurinha: 6/6, sem blur, tinta. */
+  --shadow-sticker: 6px 6px 0 var(--color-ink);
+  --shadow-sticker-lift: 8px 9px 0 var(--color-ink);
+
+  --motion-duration-fast: 150ms;
+  --motion-duration-base: 260ms;
+  --motion-duration-drop: 420ms;
+  --motion-duration-peel: 200ms;
+  --motion-ease-drop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --motion-ease-settle: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --motion-ease-out: ease-out;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-lime font-sans text-body-m text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-lime);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@utility label {
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Unbounded Black em caixa baixa: a voz visual da direção A. */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+/* Borda de corte + sombra dura: tudo que é "figurinha". */
+@utility sticker {
+  border: 3px solid var(--color-ink);
+  box-shadow: var(--shadow-sticker);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+    animation: none !important;
+  }
+}
