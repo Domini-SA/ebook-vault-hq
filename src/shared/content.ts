@@ -58,6 +58,7 @@ export const hero = {
 export const method = {
   eyebrow: 'the method',
   title: 'four stickers. one page.',
+  photoAlt: 'A hand writing bills into a monthly paper planner with a green pencil',
   steps: [
     {
       color: 'pink',
@@ -99,12 +100,14 @@ export const sample = {
     ['fun money', '120', '64', '56'],
   ],
   note: 'Google Sheets + Excel. Formulas already in place; you only type your numbers.',
+  photoAlt: 'Hands typing on a laptop with a budget spreadsheet open, next to a notebook and a cup of coffee',
 };
 
 export type PackItem = { title: string; sub: string; format: string };
 
 export const inside = {
   title: 'what’s inside',
+  photoAlt: 'Hands writing in an open notebook on a wooden table, with a cup of coffee and a croissant',
   items: [
     {
       title: 'The Household Ledger (ebook)',
@@ -132,6 +135,7 @@ export const inside = {
 
 export const audience = {
   title: 'who it’s for',
+  photoAlt: 'A small wooden toy house with a red roof sitting on a black calculator',
   yes: {
     title: 'for you if',
     items: [
@@ -157,6 +161,7 @@ export const pricing = {
   title: 'one payment. the whole ledger.',
   tagLabel: 'one-time · card only',
   tagSub: `ebook + spreadsheet + worksheets · ${REFUND_DAYS}-day refund`,
+  photoAlt: 'A small pink clay piggy bank on a white table',
   refund: `${REFUND_DAYS}-day refund, no questions asked. Payments by 2thx, card only, prices in USD.`,
 };
 

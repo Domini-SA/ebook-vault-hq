@@ -1,7 +1,8 @@
 import { useState } from 'react';
 
+import piggyImg from '@/assets/photos/piggy-bank.jpg';
 import { cta, DISCLAIMER, faq, finalCta, pricing } from '@/shared/content';
-import { ButtonLink, cn, container, FaqItem, PriceTag, Reveal, Section } from '@/shared/design-system';
+import { ButtonLink, cn, container, FaqItem, Photo, PriceTag, Reveal, Section } from '@/shared/design-system';
 
 export function Pricing() {
   return (
@@ -16,6 +17,16 @@ export function Pricing() {
           </ButtonLink>
           <p className="mt-5 text-body-m">{pricing.refund}</p>
           <p className="mt-3 text-body-s text-ink-muted">{DISCLAIMER}</p>
+        </Reveal>
+        <Reveal i={4} className="md:ml-auto md:w-[18rem] md:shrink-0 lg:w-[22rem]">
+          <Photo
+            src={piggyImg}
+            alt={pricing.photoAlt}
+            width={1024}
+            height={683}
+            className="aspect-[16/9] -rotate-2 md:aspect-[4/5]"
+            imgClassName="object-[72%_60%]"
+          />
         </Reveal>
       </div>
     </Section>

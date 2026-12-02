@@ -4,6 +4,7 @@ export { ContentRow } from './components/ContentRow';
 export { Eyebrow } from './components/Eyebrow';
 export { FaqItem } from './components/FaqItem';
 export { EbookCover, LedgerCard } from './components/Ledger';
+export { Photo } from './components/Photo';
 export { PriceTag } from './components/PriceTag';
 export { Reveal } from './components/Reveal';
 export { container, Section } from './components/Section';
